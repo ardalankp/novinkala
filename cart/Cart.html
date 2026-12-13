@@ -1126,6 +1126,7 @@
                   '<span class="item-line-total font-headline text-title-lg text-light-on-surface tabular-nums"></span></div>' +
               '</div></div></article>';
         }).join('');
+        if (window.recalculateCart) recalculateCart(); // جمع‌ها از سبد واقعی
       }
       function sync(item) {
         window.nkCart.updateQty(item.getAttribute('data-name'), Number(item.getAttribute('data-qty')));
