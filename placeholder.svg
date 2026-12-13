@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFF4FF"/><stop offset="1" stop-color="#D3E4FE"/></linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <g transform="translate(140,120)" fill="none" stroke="#0037B0" stroke-width="8" stroke-linejoin="round" opacity="0.7">
+    <path d="M20 30 h120 v110 h-120 z"/>
+    <path d="M60 30 V14 h40 V30"/>
+    <circle cx="80" cy="85" r="22"/>
+    <path d="M20 105 l30 -22 24 18 26 -30 40 34"/>
+  </g>
+  <text x="200" y="300" font-family="sans-serif" font-size="24" font-weight="700" fill="#0037B0" opacity="0.65" text-anchor="middle">نوین‌کالا</text>
+</svg>
