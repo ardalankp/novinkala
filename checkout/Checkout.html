@@ -839,6 +839,11 @@
   </script>
 
 <script>
+    // مبالغ داینامیک از سبد واقعی (localStorage)
+    window.nkBaseTotal = function () { return window.nkCart ? (window.nkCart.get().length ? window.nkCart.total() : 0) : 0; };
+  </script>
+
+<script>
     const toPersianDigits = (n) => n.toString().replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
     const toast = document.getElementById('toast');
     const toastMsg = document.getElementById('toast-msg');
@@ -1064,6 +1069,54 @@
     </aside>
   </div>
 
+
+<script src="../tg.js"></script>
+
+  <script>
+    // سفارش واقعی از سبد (localStorage) + ارسال به تلگرام
+    (function () {
+      var cart = window.nkCart ? window.nkCart.get() : [];
+      if (cart.length) {
+        var rows = document.querySelectorAll('span.font-body.text-body-sm.text-light-on-surface.truncate');
+        if (rows.length) {
+          var container = rows[0].parentElement.parentElement;
+          container.innerHTML = cart.map(function (it) {
+            return '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-body text-body-sm text-light-on-surface truncate">' + it.name + ' (' + window.faDigits(it.qty) + ' عدد)</span>' +
+              '<span class="font-label text-label-md text-light-on-surface tabular-nums shrink-0">' + window.faDigits((it.price * it.qty).toLocaleString('en-US')) + '</span>' +
+              '</div>';
+          }).join('');
+          var totals = container.nextElementSibling;
+          if (totals) {
+            var sum = totals.querySelector('span.font-label.text-label-lg.tabular-nums');
+            if (sum) sum.textContent = window.nkMoney(window.nkCart.total());
+          }
+        }
+      }
+
+      var pay = document.getElementById('pay-order-btn');
+      if (pay) pay.addEventListener('click', function () {
+        var items = window.nkCart ? window.nkCart.get() : [];
+        var lines = items.map(function (it, i) {
+          return (i + 1) + ') ' + it.name + ' ×' + window.faDigits(it.qty) + ' = ' + window.nkMoney(it.price * it.qty);
+        }).join('\n');
+        function label(sel) {
+          var el = document.querySelector(sel);
+          if (!el) return '';
+          var box = el.closest('label') || el.parentElement;
+          return box ? box.textContent.replace(/\s+/g, ' ').trim() : '';
+        }
+        var final = document.getElementById('final-total-el');
+        var text = '🛒 سفارش جدید — فروشگاه نوین‌کالا\n\n' +
+          (lines || '(سبد خالی — سفارش نمونه)') +
+          '\n\nارسال: ' + label('input[name="delivery"]:checked') +
+          '\nپرداخت: ' + label('input[name="payment"]:checked') +
+          '\nمبلغ: ' + (final ? final.textContent.replace(/\s+/g, ' ').trim() : '') +
+          '\n\nلطفاً برای تأیید سفارش و هماهنگی پرداخت پاسخ دهید.';
+        window.tgSend(text);
+      });
+    })();
+  </script>
 
 <script src="../tg.js"></script>
 
